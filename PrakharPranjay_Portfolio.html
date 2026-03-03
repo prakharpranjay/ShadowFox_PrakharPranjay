@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prakhar Pranjay | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --card-radius: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.85);
+      --shadow-subtle: 0 8px 24px rgba(15, 23, 42, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, #020617 0%, rgba(15, 23, 42, 0.9) 55%, rgba(15, 118, 110, 0.45) 100%);
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 18px;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+    }
+
+    header .identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 2px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at 30% 10%, #38bdf8 0, #0f172a 40%, #020617 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 1px;
+      color: #f9fafb;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.8);
+    }
+
+    .name-role h1 {
+      font-size: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .name-role p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.4), rgba(15, 23, 42, 0.95));
+      color: #e5e7eb;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-subtle);
+      white-space: nowrap;
+    }
+
+    .pill span.icon {
+      font-size: 15px;
+    }
+
+    .pill.secondary {
+      background: rgba(15, 23, 42, 0.9);
+      border-style: dashed;
+      box-shadow: none;
+      color: var(--text-muted);
+    }
+
+    main {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.45fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    /* Left column */
+
+    .hero-card {
+      padding: 24px 22px 22px;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.16) 0, rgba(15, 23, 42, 0.85) 55%, #020617 100%);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      opacity: 0.18;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.55) 0, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.4) 0, transparent 55%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.24);
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat strong {
+      color: #e5e7eb;
+      font-size: 15px;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 18px 20px 18px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), #020617);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .section + .section {
+      margin-top: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 12px;
+      align-items: start;
+    }
+
+    .timeline-bullet {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-top: 5px;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
+    .timeline-content h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .timeline-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-meta span {
+      color: #cbd5f5;
+    }
+
+    .timeline-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bullet-list {
+      margin-top: 6px;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .bullet-list li + li {
+      margin-top: 4px;
+    }
+
+    /* Right column */
+
+    .side-card {
+      padding: 18px 18px 16px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(150deg, rgba(15, 23, 42, 0.97), #020617);
+      border: 1px solid rgba(51, 65, 85, 0.95);
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 16px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      color: var(--text-muted);
+    }
+
+    .chip.highlight {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: var(--accent-soft);
+      color: #e0f2fe;
+    }
+
+    .project-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project {
+      padding: 9px 10px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.98) 45%);
+    }
+
+    .project-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .project-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .project-meta span {
+      color: #bfdbfe;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cert-list {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cert-list span {
+      color: #dbeafe;
+    }
+
+    footer {
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      border: 1px dashed rgba(55, 65, 81, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 860px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 24px;
+      }
+
+      .header-links {
+        justify-content: flex-start;
+      }
+
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-inner {
+        padding: 20px 14px 40px;
+      }
+
+      header {
+        padding: 14px 16px;
+        position: static;
+      }
+
+      .hero-card {
+        padding: 18px 16px 16px;
+      }
+
+      .section, .side-card {
+        padding: 14px 14px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-inner">
+      <header>
+        <div class="identity">
+          <div class="avatar">PP</div>
+          <div class="name-role">
+            <h1>Prakhar Pranjay</h1>
+            <p>Computer Engineering undergrad · Aspiring Software Engineer</p>
+          </div>
+        </div>
+        <div class="header-links">
+          <div class="pill">
+            <span class="icon">🔗</span>
+            <a href="https://linkedin.com/in/prakhar-pranjay-718150170" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          </div>
+          <div class="pill secondary">
+            <span class="icon">📧</span>
+            <a href="mailto:24prakharpranjay24@gmail.com">24prakharpranjay24@gmail.com</a>
+          </div>
+          <div class="pill secondary">
+            <span class="icon">📱</span>
+            <span>+91-9712603364</span>
+          </div>
+          <div class="pill">
+            <span class="icon">💻</span>
+            <a href="https://github.com/prakharpranjay" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Left column -->
+        <section aria-label="About and education">
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                Open to internships & projects
+              </div>
+              <h2 class="hero-title">
+                Building <span>robust software</span> with Java, Python & modern web.
+              </h2>
+              <p class="hero-subtitle">
+                Computer Engineering student with hands-on experience in Java-based systems,
+                GUI applications, and data-driven solutions. Passionate about backend
+                development, cloud, and creating tools that improve real-world workflows.
+              </p>
+
+              <div class="hero-tags">
+                <span class="hero-tag">Java · OOP</span>
+                <span class="hero-tag">Python · C++</span>
+                <span class="hero-tag">HTML · CSS · JS</span>
+                <span class="hero-tag">MySQL · JDBC</span>
+                <span class="hero-tag">Docker · Kubernetes · AWS · OCI</span>
+              </div>
+
+              <div class="hero-stats">
+                <div class="hero-stat">
+                  <strong>B.Tech, Computer Engg</strong>
+                  <span>UPES · CGPA 6.8/10</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>2025 Intern</strong>
+                  <span>Star India Electric Pvt Ltd</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Education</h3>
+            </div>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-content">
+                  <h3>UPES, India</h3>
+                  <div class="timeline-meta">
+                    <span>B.Tech in Computer Engineering</span> · July 2023 – June 2027
+                  </div>
+                  <div class="timeline-subtext">
+                    CGPA: 6.8 / 10.0
+                  </div>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-content">
+                  <h3>The Tulip International School, India</h3>
+                  <div class="timeline-meta">
+                    <span>CBSE Higher Secondary Certificate</span> · May 2023
+                  </div>
+                  <div class="timeline-subtext">
+                    Percentage: 67.0 / 100.0
+                  </div>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-content">
+                  <h3>Adani Public School, India</h3>
+                  <div class="timeline-meta">
+                    <span>CBSE Secondary School Certificate</span> · June 2021
+                  </div>
+                  <div class="timeline-subtext">
+                    Percentage: 65.0 / 100.0
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Internship</h3>
+            </div>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-bullet"></div>
+                <div class="timeline-content">
+                  <h3>IT Intern – Star India Electric Pvt Ltd</h3>
+                  <div class="timeline-meta">
+                    <span>Derabassi, India</span> · June 2025 – July 2025
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Managed and maintained company databases ensuring data accuracy and integrity.</li>
+                    <li>Gained hands-on experience in database handling and query optimization.</li>
+                    <li>Improved efficiency by transitioning from manual to structured database systems.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right column -->
+        <aside aria-label="Projects, skills, and certifications">
+          <div class="side-card">
+            <div class="section-header">
+              <h3 class="section-title">Projects</h3>
+            </div>
+            <div class="project-list">
+              <article class="project">
+                <div class="project-title">Container Freight Station (CFS) Management System</div>
+                <div class="project-meta">
+                  <span>Java (OOP), Java Swing, MySQL, JDBC</span> · Dec 2024
+                </div>
+                <p class="project-desc">
+                  Developed a GUI-based CRUD application with MySQL integration to streamline container
+                  operations. Added a Python console module with admin login and container tracking,
+                  implementing persistent storage and modular programming practices.
+                </p>
+              </article>
+
+              <article class="project">
+                <div class="project-title">Staff Appraisal Management System</div>
+                <div class="project-meta">
+                  <span>Java, Swing GUI, File Handling, Collections</span> · Apr 2025
+                </div>
+                <p class="project-desc">
+                  Designed a desktop application to manage attendance, ratings, and appraisal calculations.
+                  Applied OOP principles with persistent file storage, automating staff performance tracking.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div class="section-header">
+              <h3 class="section-title">Skills</h3>
+            </div>
+            <h4 style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.16em;">Programming</h4>
+            <div class="chip-row">
+              <span class="chip highlight">Java</span>
+              <span class="chip">Python</span>
+              <span class="chip">C++</span>
+            </div>
+
+            <h4 style="margin-top: 10px; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.16em;">Web</h4>
+            <div class="chip-row">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+            </div>
+
+            <h4 style="margin-top: 10px; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.16em;">Cloud / DevOps</h4>
+            <div class="chip-row">
+              <span class="chip">Kubernetes</span>
+              <span class="chip">Docker</span>
+              <span class="chip">AWS</span>
+              <span class="chip">OCI</span>
+            </div>
+
+            <h4 style="margin-top: 10px; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.16em;">Tools</h4>
+            <div class="chip-row">
+              <span class="chip">MySQL</span>
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">MS Word</span>
+              <span class="chip">Excel</span>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div class="section-header">
+              <h3 class="section-title">Certifications</h3>
+            </div>
+            <div class="cert-list">
+              <div>• <span>AWS Cloud Foundation Certificate</span> – Amazon Web Services (Apr 2025)</div>
+              <div>• <span>AWS Cloud Practitioner</span> – Amazon Web Services (Apr 2025)</div>
+              <div>• <span>Microsoft Azure AZ-900</span> – GUVI—HCL (Apr 2025)</div>
+              <div>• <span>Oracle Cloud Infrastructure Foundation Associate</span> – Oracle (Sep 2025)</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        © <span id="year"></span> Prakhar Pranjay · Crafted with HTML &amp; CSS
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
