@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShadowMart | E‑commerce Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: rgba(56, 189, 248, 0.3);
+      --danger: #f97373;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --card-radius: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.85);
+      --shadow-subtle: 0 8px 24px rgba(15, 23, 42, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(
+        135deg,
+        #020617 0%,
+        rgba(15, 23, 42, 0.9) 55%,
+        rgba(56, 189, 248, 0.25) 100%
+      );
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at 30% 10%, #38bdf8 0, #0f172a 40%, #020617 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #f9fafb;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.8);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .pill.primary {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.4), rgba(15, 23, 42, 0.96));
+      color: #e5e7eb;
+      border-color: rgba(56, 189, 248, 0.85);
+    }
+
+    .pill span.icon {
+      font-size: 15px;
+    }
+
+    main {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.35fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    /* Left column: catalog & filters */
+
+    .panel {
+      padding: 18px 18px 16px;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), #020617);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .panel + .panel {
+      margin-top: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    select {
+      padding: 7px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .price-range input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text-muted);
+    }
+
+    .tag.highlight {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: var(--accent-soft);
+      color: #e0f2fe;
+    }
+
+    .product-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      padding: 10px 10px 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.98) 45%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-chip {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      background: rgba(15, 23, 42, 0.96);
+      color: #bae6fd;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .product-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    .product-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: #bbf7d0;
+    }
+
+    .product-stock {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #0b1120;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn.danger {
+      background: linear-gradient(135deg, #f97373, #ef4444);
+      border-color: transparent;
+      color: #111827;
+      box-shadow: 0 10px 24px rgba(248, 113, 113, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.7);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn.full-width {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .product-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .empty-state {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(55, 65, 81, 0.85);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Right column: cart & checkout */
+
+    .cart-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 10px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98) 45%);
+      font-size: 12px;
+    }
+
+    .cart-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cart-item-title {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .cart-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cart-item-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .qty-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .cart-item-price {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: #bbf7d0;
+    }
+
+    .cart-item-remove {
+      text-align: right;
+      font-size: 11px;
+      color: var(--danger);
+      cursor: pointer;
+    }
+
+    .summary-box {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.97);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-row.total {
+      margin-top: 4px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .summary-row span.label {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .summary-row span.value {
+      font-size: 12px;
+    }
+
+    .checkout-steps {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .step-pill {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      text-align: center;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .step-pill.active {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: var(--accent-soft);
+      color: #e0f2fe;
+    }
+
+    .checkout-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
+    }
+
+    .checkout-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      border: 1px dashed rgba(55, 65, 81, 0.8);
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 980px) {
+      main {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 24px;
+      }
+
+      .header-right {
+        justify-content: flex-start;
+      }
+
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-inner {
+        padding: 20px 14px 40px;
+      }
+
+      header {
+        padding: 14px 16px;
+        position: static;
+      }
+
+      .filters {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      }
+
+      .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-inner">
+      <header>
+        <div class="brand">
+          <div class="logo">SM</div>
+          <div class="brand-text">
+            <h1>ShadowMart</h1>
+            <p>E‑commerce Dashboard · Product & Checkout Management</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="pill">
+            <span class="icon">📦</span>
+            <span><span id="header-product-count">0</span> products</span>
+          </div>
+          <div class="pill primary">
+            <span class="icon">🛒</span>
+            <span>Cart: ₹<span id="header-cart-total">0</span></span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- LEFT: catalog & filters -->
+        <section aria-label="Product catalog">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Catalog</h2>
+              <p class="panel-sub">Search, filter & sort products</p>
+            </div>
+
+            <div class="filters">
+              <div class="filter-group" style="grid-column: span 2;">
+                <span class="filter-label">Search</span>
+                <input type="text" id="searchInput" placeholder="Search by name or tag…" />
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-label">Category</span>
+                <select id="categoryFilter">
+                  <option value="all">All categories</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="fashion">Fashion</option>
+                  <option value="home">Home</option>
+                  <option value="sports">Sports</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-label">Sort</span>
+                <select id="sortSelect">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low → High</option>
+                  <option value="price-desc">Price: High → Low</option>
+                  <option value="name-asc">Name: A → Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-group" style="margin-top: 6px;">
+              <span class="filter-label">Max price (₹)</span>
+              <div class="price-range">
+                <input type="range" id="priceRange" min="500" max="5000" value="5000" />
+                <span id="priceRangeLabel">Up to ₹5000</span>
+              </div>
+            </div>
+
+            <div class="tag-row">
+              <span class="tag highlight">Fast filtering</span>
+              <span class="tag">Sorting controls</span>
+              <span class="tag">Responsive grid</span>
+              <span class="tag">Accessible design</span>
+            </div>
+
+            <div id="productGrid" class="product-grid"></div>
+            <div id="productEmptyState" class="empty-state" style="display:none;">
+              No products match these filters. Try clearing the search or increasing the max price.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Admin insights</h2>
+              <p class="panel-sub">Quick snapshot of your store</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag" id="insightInventory"></span>
+              <span class="tag" id="insightAvgPrice"></span>
+              <span class="tag" id="insightPopular"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: cart & checkout -->
+        <aside aria-label="Cart and checkout">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Cart</h2>
+              <p class="panel-sub">Manage selected items & totals</p>
+            </div>
+
+            <div id="cartList" class="cart-list"></div>
+            <div id="cartEmptyState" class="empty-state">
+              Your cart is empty. Add items from the catalog to start a checkout flow.
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-row">
+                <span class="label">Items</span>
+                <span class="value" id="summaryItems">0</span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Subtotal</span>
+                <span class="value">₹<span id="summarySubtotal">0</span></span>
+              </div>
+              <div class="summary-row">
+                <span class="label">Estimated shipping</span>
+                <span class="value">₹<span id="summaryShipping">0</span></span>
+              </div>
+              <div class="summary-row total">
+                <span>Total due</span>
+                <span>₹<span id="summaryTotal">0</span></span>
+              </div>
+            </div>
+
+            <button id="clearCartBtn" class="btn danger full-width" style="margin-top: 8px; display:none;">
+              Clear cart
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Checkout</h2>
+              <p class="panel-sub">Guided 3‑step flow</p>
+            </div>
+
+            <div class="checkout-steps">
+              <div class="step-pill active" data-step="1">1. Details</div>
+              <div class="step-pill" data-step="2">2. Review</div>
+              <div class="step-pill" data-step="3">3. Confirm</div>
+            </div>
+
+            <div id="checkoutStep1" class="checkout-fields">
+              <div class="field">
+                <label for="nameInput">Full name</label>
+                <input id="nameInput" type="text" placeholder="Customer name" />
+              </div>
+              <div class="field">
+                <label for="addressInput">Shipping address</label>
+                <input id="addressInput" type="text" placeholder="Street, city, country" />
+              </div>
+              <div class="field">
+                <label for="phoneInput">Phone</label>
+                <input id="phoneInput" type="text" placeholder="Contact number" />
+              </div>
+              <div class="field">
+                <label for="paymentInput">Payment method</label>
+                <input id="paymentInput" type="text" placeholder="UPI / Card / COD" />
+              </div>
+              <button id="goToReviewBtn" class="btn primary full-width" style="margin-top: 6px;">
+                Continue to review
+              </button>
+            </div>
+
+            <div id="checkoutStep2" class="checkout-fields" style="display:none;">
+              <div class="field">
+                <label>Order summary</label>
+                <div class="summary-box" id="reviewSummary"></div>
+              </div>
+              <button id="placeOrderBtn" class="btn primary full-width" style="margin-top: 6px;">
+                Place order
+              </button>
+              <button id="backToDetailsBtn" class="btn full-width" style="margin-top: 4px;">
+                Back to details
+              </button>
+            </div>
+
+            <div id="checkoutStep3" class="checkout-fields" style="display:none;">
+              <div class="summary-box" style="border-color: var(--accent-strong); background: var(--accent-soft);">
+                <div class="summary-row">
+                  <span>✅ Order placed successfully</span>
+                </div>
+                <div class="summary-row">
+                  <span class="label">Reference</span>
+                  <span class="value" id="orderRef"></span>
+                </div>
+                <div class="summary-row">
+                  <span class="label">Total paid</span>
+                  <span class="value">₹<span id="orderTotalPaid"></span></span>
+                </div>
+              </div>
+              <p class="checkout-note">
+                You can use this prototype to demonstrate an enhanced e‑commerce UX with filters,
+                sortable catalog, and a guided checkout experience.
+              </p>
+              <button id="newOrderBtn" class="btn full-width" style="margin-top: 6px;">
+                Start new order
+              </button>
+            </div>
+
+            <p class="checkout-note">
+              This checkout is a **front‑end demo only** – no real payments are processed.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        © <span id="year"></span> ShadowMart · E‑commerce UX demo crafted by Prakhar Pranjay
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Wireless Noise‑Canceling Headphones",
+        category: "electronics",
+        price: 3299,
+        stock: 18,
+        tag: "Popular",
+      },
+      {
+        id: 2,
+        name: "ShadowFox Hoodie",
+        category: "fashion",
+        price: 1499,
+        stock: 25,
+        tag: "New",
+      },
+      {
+        id: 3,
+        name: "Ergonomic Office Chair",
+        category: "home",
+        price: 4599,
+        stock: 7,
+        tag: "Bestseller",
+      },
+      {
+        id: 4,
+        name: "Stainless Steel Water Bottle",
+        category: "sports",
+        price: 799,
+        stock: 40,
+        tag: "Eco",
+      },
+      {
+        id: 5,
+        name: "Mechanical RGB Keyboard",
+        category: "electronics",
+        price: 2799,
+        stock: 13,
+        tag: "Hot",
+      },
+      {
+        id: 6,
+        name: "Running Shoes",
+        category: "sports",
+        price: 2399,
+        stock: 19,
+        tag: "Comfort",
+      },
+    ];
+
+    let cart = [];
+
+    const productGrid = document.getElementById("productGrid");
+    const productEmptyState = document.getElementById("productEmptyState");
+    const headerProductCount = document.getElementById("header-product-count");
+    const headerCartTotal = document.getElementById("header-cart-total");
+
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortSelect = document.getElementById("sortSelect");
+    const priceRange = document.getElementById("priceRange");
+    const priceRangeLabel = document.getElementById("priceRangeLabel");
+
+    const cartList = document.getElementById("cartList");
+    const cartEmptyState = document.getElementById("cartEmptyState");
+    const summaryItems = document.getElementById("summaryItems");
+    const summarySubtotal = document.getElementById("summarySubtotal");
+    const summaryShipping = document.getElementById("summaryShipping");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+
+    const insightInventory = document.getElementById("insightInventory");
+    const insightAvgPrice = document.getElementById("insightAvgPrice");
+    const insightPopular = document.getElementById("insightPopular");
+
+    const stepPills = document.querySelectorAll(".step-pill");
+    const step1 = document.getElementById("checkoutStep1");
+    const step2 = document.getElementById("checkoutStep2");
+    const step3 = document.getElementById("checkoutStep3");
+
+    const goToReviewBtn = document.getElementById("goToReviewBtn");
+    const placeOrderBtn = document.getElementById("placeOrderBtn");
+    const backToDetailsBtn = document.getElementById("backToDetailsBtn");
+    const newOrderBtn = document.getElementById("newOrderBtn");
+    const reviewSummary = document.getElementById("reviewSummary");
+    const orderRef = document.getElementById("orderRef");
+    const orderTotalPaid = document.getElementById("orderTotalPaid");
+
+    const nameInput = document.getElementById("nameInput");
+    const addressInput = document.getElementById("addressInput");
+    const phoneInput = document.getElementById("phoneInput");
+    const paymentInput = document.getElementById("paymentInput");
+
+    function computeInsights() {
+      const totalInventory = products.reduce((sum, p) => sum + p.stock, 0);
+      const avgPrice = Math.round(
+        products.reduce((sum, p) => sum + p.price, 0) / products.length
+      );
+      const popular = products.reduce((prev, curr) =>
+        curr.stock < prev.stock ? curr : prev
+      );
+
+      insightInventory.textContent = `Inventory: ${totalInventory} units in stock`;
+      insightAvgPrice.textContent = `Avg price: ₹${avgPrice}`;
+      insightPopular.textContent = `Fastest‑selling: ${popular.name}`;
+    }
+
+    function applyFilters() {
+      const search = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const maxPrice = parseInt(priceRange.value, 10);
+      const sortBy = sortSelect.value;
+
+      priceRangeLabel.textContent = `Up to ₹${maxPrice}`;
+
+      let filtered = products.filter((p) => {
+        const matchesSearch =
+          !search ||
+          p.name.toLowerCase().includes(search) ||
+          p.tag.toLowerCase().includes(search);
+        const matchesCategory = category === "all" || p.category === category;
+        const matchesPrice = p.price <= maxPrice;
+        return matchesSearch && matchesCategory && matchesPrice;
+      });
+
+      switch (sortBy) {
+        case "price-asc":
+          filtered.sort((a, b) => a.price - b.price);
+          break;
+        case "price-desc":
+          filtered.sort((a, b) => b.price - a.price);
+          break;
+        case "name-asc":
+          filtered.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        default:
+          break;
+      }
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list) {
+      productGrid.innerHTML = "";
+      headerProductCount.textContent = products.length;
+
+      if (!list.length) {
+        productEmptyState.style.display = "block";
+        return;
+      }
+      productEmptyState.style.display = "none";
+
+      list.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-chip">${p.tag}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-meta">${p.category}</div>
+          <div class="product-price-row">
+            <div class="product-price">₹${p.price}</div>
+            <div class="product-stock">${p.stock} in stock</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn primary" data-id="${p.id}">
+              <span>+ Add to cart</span>
+            </button>
+            <button class="btn" disabled title="Coming soon">Details</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+
+      productGrid.querySelectorAll(".btn.primary").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.getAttribute("data-id"), 10);
+          addToCart(id);
+        });
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find((p) => p.id === id);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        if (existing.qty < product.stock) {
+          existing.qty += 1;
+        }
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQuantity(id, delta) {
+      const item = cart.find((c) => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((c) => c.id !== id);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((c) => c.id !== id);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderCart() {
+      cartList.innerHTML = "";
+
+      if (!cart.length) {
+        cartEmptyState.style.display = "block";
+        clearCartBtn.style.display = "none";
+      } else {
+        cartEmptyState.style.display = "none";
+        clearCartBtn.style.display = "block";
+      }
+
+      let items = 0;
+      let subtotal = 0;
+
+      cart.forEach((item) => {
+        items += item.qty;
+        subtotal += item.price * item.qty;
+
+        const row = document.createElement("article");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-item-main">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">₹${item.price} each</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" data-id="${item.id}" data-delta="-1">−</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="cart-item-price">₹${item.price * item.qty}</div>
+            <div class="cart-item-remove" data-id="${item.id}">Remove</div>
+          </div>
+        `;
+        cartList.appendChild(row);
+      });
+
+      cartList.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.getAttribute("data-id"), 10);
+          const delta = parseInt(btn.getAttribute("data-delta"), 10);
+          updateQuantity(id, delta);
+        });
+      });
+
+      cartList.querySelectorAll(".cart-item-remove").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = parseInt(el.getAttribute("data-id"), 10);
+          removeFromCart(id);
+        });
+      });
+
+      const shipping = items ? 99 : 0;
+      const total = subtotal + shipping;
+
+      summaryItems.textContent = items;
+      summarySubtotal.textContent = subtotal;
+      summaryShipping.textContent = shipping;
+      summaryTotal.textContent = total;
+      headerCartTotal.textContent = total;
+
+      if (!cart.length) {
+        resetCheckout();
+      }
+    }
+
+    function setStep(step) {
+      stepPills.forEach((pill) => {
+        pill.classList.toggle("active", parseInt(pill.dataset.step, 10) === step);
+      });
+      step1.style.display = step === 1 ? "flex" : "none";
+      step2.style.display = step === 2 ? "flex" : "none";
+      step3.style.display = step === 3 ? "flex" : "none";
+    }
+
+    function resetCheckout() {
+      setStep(1);
+      reviewSummary.innerHTML = "";
+      orderRef.textContent = "";
+      orderTotalPaid.textContent = "0";
+    }
+
+    goToReviewBtn.addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Add at least one item to the cart before proceeding to review.");
+        return;
+      }
+      if (!nameInput.value.trim() || !addressInput.value.trim()) {
+        alert("Please enter at least name and shipping address.");
+        return;
+      }
+
+      setStep(2);
+
+      const itemsList = cart
+        .map((c) => `${c.qty} × ${c.name} (₹${c.price * c.qty})`)
+        .join("<br>");
+      reviewSummary.innerHTML = `
+        <div class="summary-row">
+          <span class="label">Customer</span>
+          <span class="value">${nameInput.value}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Ship to</span>
+          <span class="value">${addressInput.value}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Payment</span>
+          <span class="value">${paymentInput.value || "Not specified"}</span>
+        </div>
+        <hr style="border:none;border-top:1px solid rgba(55,65,81,0.6);margin:6px 0;" />
+        <div class="summary-row">
+          <span class="label">Items</span>
+          <span class="value">${summaryItems.textContent}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Order lines</span>
+          <span class="value">${itemsList}</span>
+        </div>
+        <div class="summary-row total" style="margin-top:6px;">
+          <span>Total due</span>
+          <span>₹${summaryTotal.textContent}</span>
+        </div>
+      `;
+    });
+
+    backToDetailsBtn.addEventListener("click", () => setStep(1));
+
+    placeOrderBtn.addEventListener("click", () => {
+      if (!cart.length) return;
+      const ref = "ORD-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      orderRef.textContent = ref;
+      orderTotalPaid.textContent = summaryTotal.textContent;
+      setStep(3);
+    });
+
+    newOrderBtn.addEventListener("click", () => {
+      clearCart();
+      nameInput.value = "";
+      addressInput.value = "";
+      phoneInput.value = "";
+      paymentInput.value = "";
+      resetCheckout();
+    });
+
+    clearCartBtn.addEventListener("click", clearCart);
+
+    searchInput.addEventListener("input", applyFilters);
+    categoryFilter.addEventListener("change", applyFilters);
+    sortSelect.addEventListener("change", applyFilters);
+    priceRange.addEventListener("input", applyFilters);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    computeInsights();
+    applyFilters();
+    renderCart();
+  </script>
+</body>
+</html>
